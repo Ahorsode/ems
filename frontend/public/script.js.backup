@@ -1,0 +1,450 @@
+// Prestige Events - Public View Script
+// Connects to FastAPI backend
+
+// Global state
+let cart = [];
+let currentFilter = 'all';
+let allEvents = [];
+
+// Mock event data as fallback (will be replaced by API data)
+const fallbackEvents = [
+  {
+    id: '2',
+    title: 'Executive Summit 2025',
+    category: 'corporate',
+    date: 'Oct 22, 2025 • 9:00 AM',
+    location: 'Conference Center',
+    price: 150,
+    available: 75,
+    total: 150,
+    rating: 4.7,
+    image: 'https://images.unsplash.com/photo-1511578314322-379afb476865?w=600&h=400&fit=crop'
+  },
+  {
+    id: '3',
+    title: 'Luxury Product Launch',
+    category: 'corporate',
+    date: 'Nov 5, 2025 • 6:00 PM',
+    location: 'The Peninsula Hotel',
+    price: 350,
+    available: 45,
+    total: 200,
+    rating: 4.9,
+    image: 'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=600&h=400&fit=crop'
+  },
+  {
+    id: '4',
+    title: 'Royal Wedding Celebration',
+    category: 'wedding',
+    date: 'Nov 12, 2025 • 4:00 PM',
+    location: 'Private Estate Gardens',
+    price: 500,
+    available: 120,
+    total: 500,
+    rating: 5.0,
+    image: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&h=400&fit=crop',
+    badge: 'Premium'
+  },
+  {
+    id: '5',
+    title: 'Tech Innovation Conference',
+    category: 'conference',
+    date: 'Nov 18, 2025 • 8:00 AM',
+    location: 'Convention Hall',
+    price: 95,
+    available: 320,
+    total: 800,
+    rating: 4.6,
+    image: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&h=400&fit=crop'
+  },
+  {
+    id: '6',
+    title: 'New Year Gala Night',
+    category: 'gala',
+    date: 'Dec 31, 2025 • 9:00 PM',
+    location: 'Skyline Rooftop',
+    price: 450,
+    available: 82,
+    total: 400,
+    rating: 4.8,
+    image: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&h=400&fit=crop',
+    badge: 'Hot'
+  },
+  {
+    id: '7',
+    title: 'Jazz & Wine Evening',
+    category: 'concert',
+    date: 'Nov 25, 2025 • 7:30 PM',
+    location: 'Blue Note Jazz Club',
+    price: 85,
+    available: 55,
+    total: 120,
+    rating: 4.7,
+    image: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&h=400&fit=crop'
+  },
+  {
+    id: '8',
+    title: 'Fashion Week Finale',
+    category: 'gala',
+    date: 'Dec 8, 2025 • 6:00 PM',
+    location: 'Metropolitan Arts Center',
+    price: 380,
+    available: 92,
+    total: 300,
+    rating: 4.9,
+    image: 'https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=600&h=400&fit=crop',
+    badge: 'Exclusive'
+  },
+  {
+    id: '9',
+    title: 'Blockchain Summit 2025',
+    category: 'conference',
+    date: 'Dec 15, 2025 • 9:00 AM',
+    location: 'Tech Hub Center',
+    price: 120,
+    available: 280,
+    total: 600,
+    rating: 4.5,
+    image: 'https://images.unsplash.com/photo-1591115765373-5207764f72e7?w=600&h=400&fit=crop'
+  }
+];
+
+let cart = [];
+let currentFilter = 'all';
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function () {
+  renderEvents();
+  updateCartCount();
+});
+
+// Render Events
+function renderEvents() {
+  const grid = document.getElementById('eventsGrid');
+  const filteredEvents = currentFilter === 'all' ? events : events.filter((e) => e.category === currentFilter);
+
+  grid.innerHTML = filteredEvents
+    .map(
+      (event) => `
+        <div class="event-card" data-category="${event.category}">
+          <div class="event-image">
+            <img src="${event.image}" alt="${event.title}">
+            ${event.badge ? `<span class="event-badge">${event.badge}</span>` : ''}
+            <span class="event-category">${event.category}</span>
+          </div>
+          <div class="event-content">
+            <h3 class="event-title">${event.title}</h3>
+            <div class="event-date">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+              ${event.date}
+            </div>
+            <div class="event-location">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              ${event.location}
+            </div>
+            <div class="event-stats">
+              <div class="event-stat">
+                <span class="event-stat-label">Price</span>
+                <span class="event-stat-value">${event.price}</span>
+              </div>
+              <div class="event-stat">
+                <span class="event-stat-label">Available</span>
+                <span class="event-stat-value">${event.available}/${event.total}</span>
+              </div>
+              <div class="event-stat">
+                <span class="event-stat-label">Rating</span>
+                <span class="event-stat-value">⭐ ${event.rating}</span>
+              </div>
+            </div>
+            <div class="event-footer">
+              <button class="btn-secondary" onclick="viewEventDetails('${event.id}')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+                Details
+              </button>
+              <button class="btn-primary" onclick="addToCart('${event.id}', '${event.title}', ${event.price}, '${event.image}')">
+                Buy Tickets
+              </button>
+            </div>
+          </div>
+        </div>
+      `
+    )
+    .join('');
+}
+
+// Filter Events
+function filterEvents(category) {
+  currentFilter = category;
+
+  // Update active button
+  document.querySelectorAll('.filter-btn').forEach((btn) => {
+    btn.classList.remove('active');
+  });
+  // Relies on inline onclick to provide window.event
+  if (typeof event !== 'undefined' && event.target) {
+    event.target.classList.add('active');
+  }
+
+  renderEvents();
+}
+
+// Search Events
+function searchEvents() {
+  const query = document.getElementById('searchInput').value.toLowerCase();
+  const filteredEvents = events.filter(
+    (e) => e.title.toLowerCase().includes(query) || e.location.toLowerCase().includes(query) || e.category.toLowerCase().includes(query)
+  );
+
+  const grid = document.getElementById('eventsGrid');
+
+  if (filteredEvents.length === 0) {
+    grid.innerHTML = `
+      <div style="grid-column: 1/-1; text-align: center; padding: 4rem;">
+        <h3 style="color: var(--color-text-secondary); font-size: 1.5rem;">No events found</h3>
+        <p style="color: var(--color-text-secondary); margin-top: 1rem;">Try searching with different keywords</p>
+      </div>
+    `;
+  } else {
+    grid.innerHTML = filteredEvents
+      .map(
+        (event) => `
+          <div class="event-card">
+            <div class="event-image">
+              <img src="${event.image}" alt="${event.title}">
+              ${event.badge ? `<span class="event-badge">${event.badge}</span>` : ''}
+              <span class="event-category">${event.category}</span>
+            </div>
+            <div class="event-content">
+              <h3 class="event-title">${event.title}</h3>
+              <div class="event-date">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                  <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/>
+                  <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+                ${event.date}
+              </div>
+              <div class="event-location">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                ${event.location}
+              </div>
+              <div class="event-stats">
+                <div class="event-stat">
+                  <span class="event-stat-label">Price</span>
+                  <span class="event-stat-value">${event.price}</span>
+                </div>
+                <div class="event-stat">
+                  <span class="event-stat-label">Available</span>
+                  <span class="event-stat-value">${event.available}/${event.total}</span>
+                </div>
+                <div class="event-stat">
+                  <span class="event-stat-label">Rating</span>
+                  <span class="event-stat-value">⭐ ${event.rating}</span>
+                </div>
+              </div>
+              <div class="event-footer">
+                <button class="btn-secondary" onclick="viewEventDetails('${event.id}')">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                  Details
+                </button>
+                <button class="btn-primary" onclick="addToCart('${event.id}', '${event.title}', ${event.price}, '${event.image}')">
+                  Buy Tickets
+                </button>
+              </div>
+            </div>
+          </div>
+        `
+      )
+      .join('');
+  }
+}
+
+// Add to Cart
+function addToCart(id, title, price, image) {
+  const existingItem = cart.find((item) => item.id === id);
+
+  if (existingItem) {
+    existingItem.quantity++;
+  } else {
+    cart.push({ id, title, price, image, quantity: 1 });
+  }
+
+  updateCartCount();
+  updateCartDisplay();
+  showNotification('✓ Added to cart!');
+}
+
+// Update Cart Count
+function updateCartCount() {
+  const count = cart.reduce((total, item) => total + item.quantity, 0);
+  document.getElementById('cartCount').textContent = count;
+}
+
+// Update Cart Display
+function updateCartDisplay() {
+  const cartItems = document.getElementById('cartItems');
+  const cartTotal = document.getElementById('cartTotal');
+
+  if (cart.length === 0) {
+    cartItems.innerHTML = '<p style="text-align: center; color: var(--color-text-secondary); padding: 2rem;">Your cart is empty</p>';
+    cartTotal.style.display = 'none';
+  } else {
+    cartItems.innerHTML = cart
+      .map(
+        (item) => `
+        <div class="cart-item">
+          <img src="${item.image}" alt="${item.title}" class="cart-item-image">
+          <div class="cart-item-details">
+            <div class="cart-item-title">${item.title}</div>
+            <div class="cart-item-price">${item.price} × ${item.quantity}</div>
+            <div class="quantity-control">
+              <button class="quantity-btn" onclick="updateQuantity('${item.id}', -1)">−</button>
+              <span style="color: var(--color-text); font-weight: 600;">${item.quantity}</span>
+              <button class="quantity-btn" onclick="updateQuantity('${item.id}', 1)">+</button>
+              <button class="quantity-btn" style="margin-left: auto;" onclick="removeFromCart('${item.id}')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      `
+      )
+      .join('');
+
+    const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    document.getElementById('totalAmount').textContent = `${total.toFixed(2)}`;
+    cartTotal.style.display = 'block';
+  }
+}
+
+// Update Quantity
+function updateQuantity(id, change) {
+  const item = cart.find((item) => item.id === id);
+  if (item) {
+    item.quantity += change;
+    if (item.quantity <= 0) {
+      removeFromCart(id);
+    } else {
+      updateCartCount();
+      updateCartDisplay();
+    }
+  }
+}
+
+// Remove from Cart
+function removeFromCart(id) {
+  cart = cart.filter((item) => item.id !== id);
+  updateCartCount();
+  updateCartDisplay();
+  showNotification('✓ Removed from cart');
+}
+
+// Toggle Cart
+function toggleCart() {
+  const modal = document.getElementById('cartModal');
+  modal.classList.toggle('active');
+  if (modal.classList.contains('active')) {
+    updateCartDisplay();
+  }
+}
+
+// View Event Details
+function viewEventDetails(id) {
+  const eventItem =
+    events.find((e) => e.id === id) ||
+    (id === '1'
+      ? {
+          title: 'Annual Charity Gala 2025',
+          date: 'October 15, 2025 • 7:00 PM',
+          location: 'Grand Ballroom, Hotel Luxe',
+          price: 250,
+        }
+      : null);
+
+  if (eventItem) {
+    alert(
+      `Event Details:\n\n${eventItem.title}\n\n📅 ${eventItem.date}\n📍 ${eventItem.location}\n💰 Starting from ${eventItem.price}\n\nFeatures:\n• Premium seating options\n• Complimentary refreshments\n• VIP lounge access\n• Professional photography\n• Exclusive networking opportunities\n\nClick "Buy Tickets" to reserve your seat!`
+    );
+  }
+}
+
+// Checkout
+function checkout() {
+  const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const itemCount = cart.reduce((count, item) => count + item.quantity, 0);
+
+  alert(
+    `🎉 Proceeding to Checkout\n\nItems: ${itemCount} ticket(s)\nTotal: ${total.toFixed(2)}\n\nYou will be redirected to secure payment gateway.\n\nPayment Methods:\n• Credit/Debit Card\n• PayPal\n• Cryptocurrency\n• Apple Pay\n• Google Pay`
+  );
+
+  // Simulate successful checkout
+  setTimeout(() => {
+    cart = [];
+    updateCartCount();
+    toggleCart();
+    showNotification('✓ Order placed successfully! Check your email for tickets.');
+  }, 1000);
+}
+
+// Show Notification
+function showNotification(message) {
+  const notification = document.createElement('div');
+  notification.style.cssText = `
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+    color: var(--color-bg);
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+    z-index: 3000;
+    animation: slideIn 0.3s ease;
+    box-shadow: 0 10px 40px rgba(212, 175, 55, 0.4);
+  `;
+  notification.textContent = message;
+  document.body.appendChild(notification);
+
+  setTimeout(() => {
+    notification.style.animation = 'slideOut 0.3s ease';
+    setTimeout(() => notification.remove(), 300);
+  }, 3000);
+}
+
+// Close modal on outside click
+const cartModalEl = document.getElementById('cartModal');
+if (cartModalEl) {
+  cartModalEl.addEventListener('click', function (e) {
+    if (e.target === this) {
+      toggleCart();
+    }
+  });
+}
+
+// Search on Enter key
+const searchInputEl = document.getElementById('searchInput');
+if (searchInputEl) {
+  searchInputEl.addEventListener('keypress', function (e) {
+    if (e.key === 'Enter') {
+      searchEvents();
+    }
+  });
+}

@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prestige Events - Admin Dashboard</title>
+    <link rel="stylesheet" href="styles3.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <h1>PRESTIGE</h1>
+            <p>Admin Dashboard</p>
+        </div>
+
+        <nav>
+            <div class="nav-section">
+                <div class="nav-title">Overview</div>
+                <a class="nav-item active" onclick="showSection('dashboard')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+                        <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+                    </svg>
+                    Dashboard
+                </a>
+                <a class="nav-item" onclick="showSection('analytics')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/>
+                        <line x1="6" y1="20" x2="6" y2="16"/>
+                    </svg>
+                    Analytics
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-title">Management</div>
+                <a class="nav-item" onclick="showSection('events')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                    Events
+                </a>
+                <a class="nav-item" onclick="showSection('users')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                    Users
+                </a>
+                <a class="nav-item" onclick="showSection('bookings')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/>
+                        <line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
+                    </svg>
+                    Bookings
+                </a>
+                <a class="nav-item" onclick="showSection('payments')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                    </svg>
+                    Payments
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-title">Settings</div>
+                <a class="nav-item" onclick="showSection('settings')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M12 1v6m0 6v6m7.071-14.071l-4.243 4.243m-5.656 5.656l-4.243 4.243m14.142 0l-4.243-4.243m-5.656-5.656l-4.243-4.243"/>
+                    </svg>
+                    Settings
+                </a>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <div class="topbar">
+            <div class="topbar-left">
+                <h2>Admin Dashboard</h2>
+                <p>Welcome back, manage your luxury event platform</p>
+            </div>
+            <div class="topbar-right">
+                <button class="icon-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+                    </svg>
+                </button>
+                <button class="icon-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                    </svg>
+                    <span class="badge">5</span>
+                </button>
+                <div class="admin-profile">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop" alt="Admin" class="admin-avatar">
+                    <div>
+                        <div style="font-weight: 600;">Admin</div>
+                        <div style="font-size: 0.75rem; color: var(--text-secondary);">Super Admin</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <!-- Dashboard Section -->
+            <div id="dashboard-section" class="content-section">
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                                </svg>
+                            </div>
+                            <div class="stat-trend up">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                                </svg>
+                                +28.7%
+                            </div>
+                        </div>
+                        <div class="stat-value">$1.2M</div>
+                        <div class="stat-label">Total Revenue</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14 2 14 8 20 8"/>
+                                </svg>
+                            </div>
+                            <div class="stat-trend up">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                                </svg>
+                                +18.2%
+                            </div>
+                        </div>
+                        <div class="stat-value">8,456</div>
+                        <div class="stat-label">Total Bookings</div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <h3 style="font-size: 1.5rem; margin-bottom: 1.5rem; font-weight: 700;">Quick Actions</h3>
+                <div class="quick-actions">
+                    <div class="action-btn" onclick="openModal('addEventModal')">
+                        <div class="action-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                        </div>
+                        <div class="action-title">Add New Event</div>
+                        <div class="action-desc">Create luxury event</div>
+                    </div>
+
+                    <div class="action-btn" onclick="showSection('users')">
+                        <div class="action-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/>
+                                <line x1="23" y1="11" x2="17" y2="11"/>
+                            </svg>
+                        </div>
+                        <div class="action-title">Manage Users</div>
+                        <div class="action-desc">View all users</div>
+                    </div>
+
+                    <div class="action-btn" onclick="showSection('bookings')">
+                        <div class="action-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                            </svg>
+                        </div>
+                        <div class="action-title">View Bookings</div>
+                        <div class="action-desc">Manage tickets</div>
+                    </div>
+
+                    <div class="action-btn" onclick="showSection('analytics')">
+                        <div class="action-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/>
+                                <line x1="6" y1="20" x2="6" y2="14"/>
+                            </svg>
+                        </div>
+                        <div class="action-title">Analytics</div>
+                        <div class="action-desc">View insights</div>
+                    </div>
+
+                    <div class="action-btn" onclick="exportData()">
+                        <div class="action-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                        </div>
+                        <div class="action-title">Export Data</div>
+                        <div class="action-desc">Download reports</div>
+                    </div>
+
+                    <div class="action-btn" onclick="showSection('settings')">
+                        <div class="action-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="3"/>
+                                <path d="M12 1v6m0 6v6"/>
+                            </svg>
+                        </div>
+                        <div class="action-title">Settings</div>
+                        <div class="action-desc">Configure platform</div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="data-section">
+                    <div class="section-header">
+                        <h3 class="section-title">Recent Activity</h3>
+                        <button class="btn-secondary">View All</button>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Activity</th>
+                                    <th>User</th>
+                                    <th>Type</th>
+                                    <th>Time</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>New booking for "Charity Gala 2025"</td>
+                                    <td>John Smith</td>
+                                    <td>Booking</td>
+                                    <td>2 mins ago</td>
+                                    <td><span class="status-badge status-active">Completed</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Event "Tech Summit" updated</td>
+                                    <td>Sarah Johnson</td>
+                                    <td>Event</td>
+                                    <td>15 mins ago</td>
+                                    <td><span class="status-badge status-pending">Pending</span></td>
+                                </tr>
+                                <tr>
+                                    <td>New user registration</td>
+                                    <td>Michael Brown</td>
+                                    <td>User</td>
+                                    <td>1 hour ago</td>
+                                    <td><span class="status-badge status-active">Active</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Payment received $450</td>
+                                    <td>Emma Wilson</td>
+                                    <td>Payment</td>
+                                    <td>2 hours ago</td>
+                                    <td><span class="status-badge status-active">Success</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Events Section -->
+            <div id="events-section" class="content-section" style="display: none;">
+                <div class="data-section">
+                    <div class="section-header">
+                        <h3 class="section-title">Events Management</h3>
+                        <div class="section-actions">
+                            <button class="btn-secondary">Filter</button>
+                            <button class="btn-primary" onclick="openModal('addEventModal')">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                                </svg>
+                                Add Event
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table id="eventsTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Event Name</th>
+                                    <th>Category</th>
+                                    <th>Date</th>
+                                    <th>Location</th>
+                                    <th>Price</th>
+                                    <th>Capacity</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="eventsTableBody">
+                                <!-- Will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Users Section -->
+            <div id="users-section" class="content-section" style="display: none;">
+                <div class="data-section">
+                    <div class="section-header">
+                        <h3 class="section-title">Users Management</h3>
+                        <div class="section-actions">
+                            <button class="btn-secondary">Filter</button>
+                            <button class="btn-primary" onclick="openModal('addUserModal')">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                                </svg>
+                                Add User
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table id="usersTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Joined</th>
+                                    <th>Events</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody">
+                                <!-- Will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bookings Section -->
+            <div id="bookings-section" class="content-section" style="display: none;">
+                <div class="data-section">
+                    <div class="section-header">
+                        <h3 class="section-title">Bookings Management</h3>
+                        <div class="section-actions">
+                            <button class="btn-secondary">Export CSV</button>
+                            <button class="btn-secondary">Filter</button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table id="bookingsTable">
+                            <thead>
+                                <tr>
+                                    <th>Booking ID</th>
+                                    <th>Event</th>
+                                    <th>Customer</th>
+                                    <th>Tickets</th>
+                                    <th>Amount</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bookingsTableBody">
+                                <!-- Will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payments Section -->
+            <div id="payments-section" class="content-section" style="display: none;">
+                <div class="data-section">
+                    <div class="section-header">
+                        <h3 class="section-title">Payments & Transactions</h3>
+                        <div class="section-actions">
+                            <button class="btn-secondary">Export</button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table id="paymentsTable">
+                            <thead>
+                                <tr>
+                                    <th>Transaction ID</th>
+                                    <th>Customer</th>
+                                    <th>Event</th>
+                                    <th>Amount</th>
+                                    <th>Method</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="paymentsTableBody">
+                                <!-- Will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Section -->
+            <div id="analytics-section" class="content-section" style="display: none;">
+                <h3 style="font-size: 1.75rem; margin-bottom: 2rem; font-weight: 700;">Platform Analytics</h3>
+                
+                <!-- Analytics Overview -->
+                <div class="analytics-overview">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+                
+                <!-- Charts Grid -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h4 class="chart-title">Revenue Overview</h4>
+                            <p class="chart-subtitle">Monthly revenue for 2025</p>
+                        </div>
+                        <div class="chart-placeholder">
+                            📊 Revenue Chart - Integration ready
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h4 class="chart-title">User Growth</h4>
+                            <p class="chart-subtitle">New user registrations</p>
+                        </div>
+                        <div class="chart-placeholder">
+                            📈 User Growth Chart - Integration ready
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h4 class="chart-title">Event Performance</h4>
+                            <p class="chart-subtitle">Top performing events</p>
+                        </div>
+                        <div class="chart-placeholder">
+                            🎯 Performance Chart - Integration ready
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h4 class="chart-title">Booking Trends</h4>
+                            <p class="chart-subtitle">Booking patterns over time</p>
+                        </div>
+                        <div class="chart-placeholder">
+                            📉 Trends Chart - Integration ready
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Section -->
+            <div id="settings-section" class="content-section" style="display: none;">
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab('general')">General</button>
+                    <button class="tab" onclick="showTab('database')">Database</button>
+                    <button class="tab" onclick="showTab('payment')">Payment</button>
+                    <button class="tab" onclick="showTab('security')">Security</button>
+                </div>
+
+                <div id="general-tab" class="tab-content active">
+                    <div class="data-section">
+                        <div class="section-header">
+                            <h3 class="section-title">General Settings</h3>
+                            <button class="btn-primary">Save Changes</button>
+                        </div>
+                        <div style="padding: 2rem;">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Platform Name</label>
+                                    <input type="text" value="Prestige Events">
+                                </div>
+                                <div class="form-group">
+                                    <label>Support Email</label>
+                                    <input type="email" value="support@prestige.com">
+                                </div>
+                                <div class="form-group full-width">
+                                    <label>Platform Description</label>
+                                    <textarea>Luxury event management platform for premium experiences</textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="database-tab" class="tab-content">
+                    <div class="db-section">
+                        <div class="db-header">
+                            <h3 class="section-title">Database Management</h3>
+                            <div class="db-actions">
+                                <button class="db-backup" onclick="backupDatabase()">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                        <polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                                    </svg>
+                                    Backup Database
+                                </button>
+                                <button class="db-restore" onclick="restoreDatabase()">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                        <polyline points="17 14 12 9 7 14"/><line x1="12" y1="9" x2="12" y2="21"/>
+                                    </svg>
+                                    Restore Database
+                                </button>
+                            </div>
+                        </div>
+                        <div style="padding: 2rem;">
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+                                <button class="btn-secondary" onclick="exportToCSV('events')">Export Events CSV</button>
+                                <button class="btn-secondary" onclick="exportToCSV('users')">Export Users CSV</button>
+                                <button class="btn-secondary" onclick="exportToCSV('bookings')">Export Bookings CSV</button>
+                                <button class="btn-secondary" onclick="exportToCSV('payments')">Export Payments CSV</button>
+                            </div>
+                            <p style="color: var(--text-secondary);">Manage your database with backup, restore, and export functionality. All operations are logged for security.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="payment-tab" class="tab-content">
+                    <div class="data-section">
+                        <div class="section-header">
+                            <h3 class="section-title">Payment Settings</h3>
+                            <button class="btn-primary">Save Changes</button>
+                        </div>
+                        <div style="padding: 2rem;">
+                            <p style="color: var(--text-secondary);">Configure payment gateways and commission rates</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Add Event Modal -->
+    <div class="modal-overlay" id="addEventModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Add New Event</h3>
+                <button class="close-modal" onclick="closeModal('addEventModal')">×</button>
+            </div>
+            <form onsubmit="addEvent(event)">
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label>Event Name *</label>
+                        <input type="text" id="eventName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Category *</label>
+                        <select id="eventCategory" required>
+                            <option value="">Select Category</option>
+                            <option value="gala">Gala</option>
+                            <option value="corporate">Corporate</option>
+                            <option value="wedding">Wedding</option>
+                            <option value="concert">Concert</option>
+                            <option value="conference">Conference</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Date *</label>
+                        <input type="date" id="eventDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Time *</label>
+                        <input type="time" id="eventTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Ticket Price ($) *</label>
+                        <input type="number" id="eventPrice" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Location *</label>
+                        <input type="text" id="eventLocation" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Total Capacity *</label>
+                        <input type="number" id="eventCapacity" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Available Seats *</label>
+                        <input type="number" id="eventAvailable" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Image URL</label>
+                        <input type="url" id="eventImage" placeholder="https://...">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Description</label>
+                        <textarea id="eventDescription"></textarea>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="btn-primary" style="flex: 1;">Create Event</button>
+                    <button type="button" class="btn-secondary" onclick="closeModal('addEventModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add User Modal -->
+    <div class="modal-overlay" id="addUserModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Add New User</h3>
+                <button class="close-modal" onclick="closeModal('addUserModal')">×</button>
+            </div>
+            <form onsubmit="addUser(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" id="userName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" id="userEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Role *</label>
+                        <select id="userRole" required>
+                            <option value="">Select Role</option>
+                            <option value="organizer">Event Organizer</option>
+                            <option value="buyer">Ticket Buyer</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" id="userPhone">
+                    </div>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="btn-primary" style="flex: 1;">Create User</button>
+                    <button type="button" class="btn-secondary" onclick="closeModal('addUserModal')">Cancel</button>
+    <script src="script3.js"></script>
+    <script>
+        // Check admin authentication on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is authenticated
+            if (!AuthAPI.isAuthenticated()) {
+                // Not logged in, redirect to admin login
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Check if user is admin
+            const user = AuthAPI.getCurrentUser();
+            if (user.role !== 'admin') {
+                alert('Access Denied: Admin privileges required');
+                AuthAPI.logout();
+                return;
+            }
+
+            // Display admin info
+            const adminUserInfo = document.getElementById('adminUserInfo');
+            if (adminUserInfo) {
+                adminUserInfo.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        <div>
+                            <div style="font-weight: 600; color: var(--color-text);">${user.email}</div>
+                            <div style="font-size: 0.75rem; color: var(--color-primary);">Administrator</div>
+                        </div>
+                    </div>
+                `;
+            }
+        });
+
+        // Handle admin logout
+        function handleAdminLogout() {
+            if (confirm('Are you sure you want to logout?')) {
+                AuthAPI.logout();
+                window.location.href = 'login.html';
+            }
+        }
+    </script>
+</body>
+</html>

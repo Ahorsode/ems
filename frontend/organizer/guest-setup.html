@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organizer Guest Mode Setup - Prestige Events</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .setup-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
+        }
+
+        .setup-card {
+            background: rgba(26, 26, 26, 0.98);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 24px;
+            padding: 3rem;
+            max-width: 600px;
+            width: 100%;
+            backdrop-filter: blur(20px);
+        }
+
+        .setup-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .setup-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+            color: var(--color-bg);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .setup-title {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--color-primary), #f7e7ce);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .setup-subtitle {
+            color: var(--color-text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .info-box {
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-title {
+            color: var(--color-primary);
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-list {
+            color: var(--color-text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .info-list li {
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            color: var(--color-text);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: var(--color-text);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .duration-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .duration-option {
+            padding: 1.25rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .duration-option:hover {
+            border-color: rgba(212, 175, 55, 0.5);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .duration-option.active {
+            border-color: var(--color-primary);
+            background: rgba(212, 175, 55, 0.15);
+        }
+
+        .duration-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .duration-label {
+            font-size: 0.85rem;
+            color: var(--color-text-secondary);
+        }
+
+        .custom-duration {
+            display: none;
+            margin-top: 1rem;
+        }
+
+        .custom-duration.active {
+            display: block;
+        }
+
+        .session-preview {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .preview-title {
+            color: #22c55e;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .preview-details {
+            color: var(--color-text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .preview-highlight {
+            color: var(--color-primary);
+            font-weight: 600;
+        }
+
+        .btn-setup {
+            width: 100%;
+            padding: 1.125rem;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+            color: var(--color-bg);
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-setup:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-setup:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .back-link {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: var(--color-primary);
+        }
+
+        .error-message {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #ef4444;
+            padding: 0.875rem 1rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <a href="../public/register.html" class="back-link">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        Back
+    </a>
+
+    <div class="setup-container">
+        <div class="setup-card">
+            <div class="setup-header">
+                <span class="setup-badge">🎪 Guest Organizer</span>
+                <div class="setup-title">Setup Your Trial Event</div>
+                <p class="setup-subtitle">Create one event to try our platform</p>
+            </div>
+
+            <div class="info-box">
+                <div class="info-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="16" x2="12" y2="12"/>
+                        <line x1="12" y1="8" x2="12.01" y2="8"/>
+                    </svg>
+                    What You Get:
+                </div>
+                <ul class="info-list">
+                    <li>✅ Create <strong>one event</strong> to test the platform</li>
+                    <li>✅ Manage your event until it ends</li>
+                    <li>✅ Access to analytics and attendee tracking</li>
+                    <li>✅ Temporary login credentials for your session</li>
+                    <li>⏰ Session expires when your event ends</li>
+                </ul>
+            </div>
+
+            <div id="errorMessage" class="error-message"></div>
+
+            <form id="guestSetupForm">
+                <div class="form-group">
+                    <label class="form-label">Your Name (Optional)</label>
+                    <input type="text" class="form-input" id="guestName" placeholder="John Doe">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email (Optional - for notifications)</label>
+                    <input type="email" class="form-input" id="guestEmail" placeholder="you@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">How long will your event last?</label>
+                    <div class="duration-options">
+                        <div class="duration-option active" data-hours="4" onclick="selectDuration(4)">
+                            <div class="duration-value">4</div>
+                            <div class="duration-label">Hours</div>
+                        </div>
+                        <div class="duration-option" data-hours="8" onclick="selectDuration(8)">
+                            <div class="duration-value">8</div>
+                            <div class="duration-label">Hours</div>
+                        </div>
+                        <div class="duration-option" data-hours="24" onclick="selectDuration(24)">
+                            <div class="duration-value">1</div>
+                            <div class="duration-label">Day</div>
+                        </div>
+                        <div class="duration-option" data-hours="48" onclick="selectDuration(48)">
+                            <div class="duration-value">2</div>
+                            <div class="duration-label">Days</div>
+                        </div>
+                        <div class="duration-option" data-hours="72" onclick="selectDuration(72)">
+                            <div class="duration-value">3</div>
+                            <div class="duration-label">Days</div>
+                        </div>
+                        <div class="duration-option" data-hours="custom" onclick="selectDuration('custom')">
+                            <div class="duration-value">⚙️</div>
+                            <div class="duration-label">Custom</div>
+                        </div>
+                    </div>
+
+                    <div class="custom-duration" id="customDuration">
+                        <label class="form-label" style="margin-top: 1rem;">Custom Duration (Hours)</label>
+                        <input type="number" class="form-input" id="customHours" min="1" max="720" placeholder="Enter hours (max 30 days)">
+                    </div>
+                </div>
+
+                <div class="session-preview" id="sessionPreview">
+                    <div class="preview-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                        Session Details
+                    </div>
+                    <div class="preview-details">
+                        <div>📅 Session Duration: <span class="preview-highlight" id="previewDuration">4 hours</span></div>
+                        <div>⏰ Session Ends: <span class="preview-highlight" id="previewEndTime">-</span></div>
+                        <div>🎫 Events Allowed: <span class="preview-highlight">1 event</span></div>
+                        <div>🔑 Login Access: <span class="preview-highlight">Until event ends</span></div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-setup" id="setupBtn">
+                    Start Guest Session
+                </button>
+            </form>
+
+            <div style="text-align: center; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1);">
+                <p style="color: var(--color-text-secondary); font-size: 0.85rem;">
+                    Want unlimited events? <a href="../public/register.html" style="color: var(--color-primary); text-decoration: none; font-weight: 600;">Create Full Account</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="../public/api.js"></script>
+    <script>
+        let selectedDuration = 4; // Default 4 hours
+        const guestSetupForm = document.getElementById('guestSetupForm');
+        const setupBtn = document.getElementById('setupBtn');
+        const errorMessage = document.getElementById('errorMessage');
+
+        // Select duration
+        function selectDuration(hours) {
+            // Remove active class from all
+            document.querySelectorAll('.duration-option').forEach(opt => {
+                opt.classList.remove('active');
+            });
+
+            if (hours === 'custom') {
+                // Show custom input
+                document.getElementById('customDuration').classList.add('active');
+                document.querySelector('[data-hours="custom"]').classList.add('active');
+                selectedDuration = parseInt(document.getElementById('customHours').value) || 4;
+            } else {
+                // Hide custom input
+                document.getElementById('customDuration').classList.remove('active');
+                document.querySelector(`[data-hours="${hours}"]`).classList.add('active');
+                selectedDuration = hours;
+            }
+
+            updatePreview();
+        }
+
+        // Update custom hours
+        document.getElementById('customHours').addEventListener('input', function() {
+            selectedDuration = parseInt(this.value) || 4;
+            updatePreview();
+        });
+
+        // Update preview
+        function updatePreview() {
+            const now = new Date();
+            const endTime = new Date(now.getTime() + selectedDuration * 60 * 60 * 1000);
+            
+            // Format duration
+            let durationText;
+            if (selectedDuration < 24) {
+                durationText = `${selectedDuration} hour${selectedDuration !== 1 ? 's' : ''}`;
+            } else {
+                const days = Math.floor(selectedDuration / 24);
+                const hours = selectedDuration % 24;
+                durationText = `${days} day${days !== 1 ? 's' : ''}`;
+                if (hours > 0) durationText += ` ${hours} hour${hours !== 1 ? 's' : ''}`;
+            }
+
+            document.getElementById('previewDuration').textContent = durationText;
+            document.getElementById('previewEndTime').textContent = endTime.toLocaleString('en-US', {
+                month: 'short',
+                day: 'numeric',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        // Handle form submission
+        guestSetupForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const guestName = document.getElementById('guestName').value.trim();
+            const guestEmail = document.getElementById('guestEmail').value.trim();
+
+            // Validate duration
+            if (selectedDuration < 1 || selectedDuration > 720) {
+                showError('Duration must be between 1 hour and 30 days');
+                return;
+            }
+
+            // Disable button
+            setupBtn.disabled = true;
+            setupBtn.textContent = 'Setting up...';
+
+            try {
+                // Generate unique session token
+                const sessionToken = generateSessionToken();
+                const sessionStart = new Date();
+                const sessionEnd = new Date(sessionStart.getTime() + selectedDuration * 60 * 60 * 1000);
+
+                // Store guest session data
+                const guestSession = {
+                    sessionToken,
+                    guestType: 'organizer',
+                    guestName: guestName || 'Guest Organizer',
+                    guestEmail: guestEmail || null,
+                    eventDurationHours: selectedDuration,
+                    sessionStart: sessionStart.toISOString(),
+                    sessionEnd: sessionEnd.toISOString(),
+                    isActive: true,
+                    eventCreated: false
+                };
+
+                // Store in localStorage
+                localStorage.setItem('guestMode', 'true');
+                localStorage.setItem('guestType', 'organizer');
+                localStorage.setItem('guestSession', JSON.stringify(guestSession));
+                localStorage.setItem('guestStartTime', sessionStart.toISOString());
+                localStorage.setItem('guestEndTime', sessionEnd.toISOString());
+                localStorage.setItem('guestEventCreated', 'false');
+                localStorage.setItem('guestSessionToken', sessionToken);
+
+                // TODO: Send to backend to create guest_sessions record
+                // await createGuestSession(guestSession);
+
+                // Show success and redirect
+                setupBtn.textContent = '✓ Session Created!';
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1500);
+
+            } catch (error) {
+                showError('Failed to create guest session. Please try again.');
+                setupBtn.disabled = false;
+                setupBtn.textContent = 'Start Guest Session';
+            }
+        });
+
+        // Generate unique session token
+        function generateSessionToken() {
+            return 'guest_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+        }
+
+        // Show error
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.style.display = 'block';
+            setTimeout(() => {
+                errorMessage.style.display = 'none';
+            }, 5000);
+        }
+
+        // Initialize
+        updatePreview();
+    </script>
+</body>
+</html>

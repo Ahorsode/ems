@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prestige Events - Luxury Event Management</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">PRESTIGE EVENTS</div>
+            <ul class="nav-menu">
+                <li><a href="#dashboard" class="nav-link active">Dashboard</a></li>
+                <li><a href="#events" class="nav-link">Events</a></li>
+                <li><a href="#calendar" class="nav-link">Calendar</a></li>
+                <li><a href="#guests" class="nav-link">Guests</a></li>
+                <li><a href="#analytics" class="nav-link">Analytics</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn-icon notification-btn">
+                    <span class="notification-badge">3</span>
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M15 6.66667C15 5.34058 14.4732 4.06881 13.5355 3.13113C12.5979 2.19345 11.3261 1.66667 10 1.66667C8.67392 1.66667 7.40215 2.19345 6.46447 3.13113C5.52678 4.06881 5 5.34058 5 6.66667C5 12.5 2.5 14.1667 2.5 14.1667H17.5C17.5 14.1667 15 12.5 15 6.66667Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M11.4417 17.5C11.2952 17.7526 11.0849 17.9622 10.8319 18.1079C10.5789 18.2537 10.292 18.3304 10 18.3304C9.70802 18.3304 9.42112 18.2537 9.16811 18.1079C8.9151 17.9622 8.70484 17.7526 8.55835 17.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <div class="user-profile">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop" alt="User">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">Welcome back, Alexander</h1>
+                <p class="hero-subtitle">Manage your exclusive events with elegance and precision</p>
+                <button class="btn-primary">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M10 4.16667V15.8333M4.16667 10H15.8333" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    Create New Event
+                </button>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&h=500&fit=crop" alt="Luxury Event">
+            </div>
+        </section>
+
+        <!-- Stats Cards -->
+        <section class="stats-section">
+            <div class="stat-card">
+                <div class="stat-icon active">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M8 7V3M16 7V3M7 11H17M5 21H19C20.1046 21 21 20.1046 21 19V7C21 5.89543 20.1046 5 19 5H5C3.89543 5 3 5.89543 3 7V19C3 20.1046 3.89543 21 5 21Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <h3 class="stat-value">24</h3>
+                    <p class="stat-label">Active Events</p>
+                    <span class="stat-trend positive">+12% this month</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21M23 21V19C22.9993 18.1137 22.7044 17.2528 22.1614 16.5523C21.6184 15.8519 20.8581 15.3516 20 15.13M16 3.13C16.8604 3.3503 17.623 3.8507 18.1676 4.55231C18.7122 5.25392 19.0078 6.11683 19.0078 7.005C19.0078 7.89317 18.7122 8.75608 18.1676 9.45769C17.623 10.1593 16.8604 10.6597 16 10.88M13 7C13 9.20914 11.2091 11 9 11C6.79086 11 5 9.20914 5 7C5 4.79086 6.79086 3 9 3C11.2091 3 13 4.79086 13 7Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <h3 class="stat-value">1,847</h3>
+                    <p class="stat-label">Total Guests</p>
+                    <span class="stat-trend positive">+8.5% increase</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 17L12 22L22 17M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <h3 class="stat-value">$284K</h3>
+                    <p class="stat-label">Revenue</p>
+                    <span class="stat-trend positive">+18.2% growth</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M22 12H18L15 21L9 3L6 12H2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <h3 class="stat-value">96.8%</h3>
+                    <p class="stat-label">Satisfaction</p>
+                    <span class="stat-trend positive">+2.1% improved</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Upcoming Events -->
+        <section class="events-section">
+            <div class="section-header">
+                <h2 class="section-title">Upcoming Events</h2>
+                <div class="section-filters">
+                    <button class="filter-btn active">All</button>
+                    <button class="filter-btn">Corporate</button>
+                    <button class="filter-btn">Wedding</button>
+                    <button class="filter-btn">Gala</button>
+                </div>
+            </div>
+
+            <div class="events-grid">
+                <div class="event-card premium">
+                    <div class="event-badge">Premium</div>
+                    <img src="https://images.unsplash.com/photo-1519167758481-83f29da8ee31?w=600&h=400&fit=crop" alt="Event" class="event-image">
+                    <div class="event-content">
+                        <div class="event-header">
+                            <h3 class="event-title">Annual Charity Gala 2025</h3>
+                            <span class="event-status confirmed">Confirmed</span>
+                        </div>
+                        <div class="event-details">
+                            <div class="event-detail">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M13 2.66667H3C2.26362 2.66667 1.66667 3.26362 1.66667 4V14C1.66667 14.7364 2.26362 15.3333 3 15.3333H13C13.7364 15.3333 14.3333 14.7364 14.3333 14V4C14.3333 3.26362 13.7364 2.66667 13 2.66667Z" stroke="currentColor" stroke-width="1.5"/>
+                                    <path d="M11 1.33333V4M5 1.33333V4M1.66667 6.66667H14.3333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                                Oct 15, 2025
+                            </div>
+                            <div class="event-detail">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M8 14C11.3137 14 14 11.3137 14 8C14 4.68629 11.3137 2 8 2C4.68629 2 2 4.68629 2 8C2 11.3137 4.68629 14 8 14Z" stroke="currentColor" stroke-width="1.5"/>
+                                    <path d="M8 4V8L10.6667 9.33333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                                7:00 PM
+                            </div>
+                            <div class="event-detail">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M14 6.66667C14 11.3333 8 15.3333 8 15.3333C8 15.3333 2 11.3333 2 6.66667C2 5.07101 2.63214 3.54019 3.75736 2.41497C4.88258 1.28976 6.4087 0.666672 8 0.666672C9.5913 0.666672 11.1174 1.28976 12.2426 2.41497C13.3679 3.54019 14 5.07101 14 6.66667Z" stroke="currentColor" stroke-width="1.5"/>
+                                    <path d="M8 8.66667C9.10457 8.66667 10 7.77124 10 6.66667C10 5.5621 9.10457 4.66667 8 4.66667C6.89543 4.66667 6 5.5621 6 6.66667C6 7.77124 6.89543 8.66667 8 8.66667Z" stroke="currentColor" stroke-width="1.5"/>
+                                </svg>
+                                Grand Ballroom
+                            </div>
+                        </div>
+                        <div class="event-footer">
+                            <div class="event-guests">
+                                <div class="guest-avatars">
+                                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=50&h=50&fit=crop" alt="Guest">
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop" alt="Guest">
+                                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=50&h=50&fit=crop" alt="Guest">
+                                    <span class="guest-count">+320</span>
+                                </div>
+                            </div>
+                            <button class="btn-secondary">Manage Event</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?w=600&h=400&fit=crop" alt="Event" class="event-image">
+                    <div class="event-content">
+                        <div class="event-header">
+                            <h3 class="event-title">Executive Summit 2025</h3>
+                            <span class="event-status pending">Pending</span>
+                        </div>
+                        <div class="event-details">
+                            <div class="event-detail">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M13 2.66667H3C2.26362 2.66667 1.66667 3.26362 1.66667 4V14C1.66667 14.7364 2.26362 15.3333 3 15.3333H13C13.7364 15.3333 14.3333 14.7364 14.3333 14V4C14.3333 3.26362 13.7364 2.66667 13 2.66667Z" stroke="currentColor" stroke-width="1.5"/>
+                                    <path d="M11 1.33333V4M5 1.33333V4M1.66667 6.66667H14.3333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                                Oct 22, 2025
+                            </div>
+                            <div class="event-detail">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M8 14C11.3137 14 14 11.3137 14 8C14 4.68629 11.3137 2 8 2C4.68629 2 2 4.68629 2 8C2 11.3137 4.68629 14 8 14Z" stroke="currentColor" stroke-width="1.5"/>
+                                    <path d="M8 4V8L10.6667 9.33333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                                9:00 AM
+                            </div>
+                            <div class="event-detail">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M14 6.66667C14 11.3333 8 15.3333 8 15.3333C8 15.3333 2 11.3333 2 6.66667C2 5.07101 2.63214 3.54019 3.75736 2.41497C4.88258 1.28976 6.4087 0.666672 8 0.666672C9.5913 0.666672 11.1174 1.28976 12.2426 2.41497C13.3679 3.54019 14 5.07101 14 6.66667Z" stroke="currentColor" stroke-width="1.5"/>
+                                    <path d="M8 8.66667C9.10457 8.66667 10 7.77124 10 6.66667C10 5.5621 9.10457 4.66667 8 4.66667C6.89543 4.66667 6 5.5621 6 6.66667C6 7.77124 6.89543 8.66667 8 8.66667Z" stroke="currentColor" stroke-width="1.5"/>
+                                </svg>
+                                Conference Center
+                            </div>
+                        </div>
+                        <div class="event-footer">
+                            <div class="event-guests">
+                                <div class="guest-avatars">
+                                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=50&h=50&fit=crop" alt="Guest">
+                                    <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=50&h=50&fit=crop" alt="Guest">
+                                    <span class="guest-count">+150</span>
+                                </div>
+                            </div>
+                            <button class="btn-secondary">Manage Event</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=600&h=400&fit=crop" alt="Event" class="event-image">
+                    <div class="event-content">
+                        <div class="event-header">
+                            <h3 class="event-title">Luxury Product Launch</h3>
+                            <span class="event-status confirmed">Confirmed</span>
+                        </div>
+                        <div class="event-details">
+                            <div class="event-detail">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M13 2.66667H3C2.26362 2.66667 1.66667 3.26362 1.66667 4V14C1.66667 14.7364 2.26362 15.3333 3 15.3333H13C13.7364 15.3333 14.3333 14.7364 14.3333 14V4C14.3333 3.26362 13.7364 2.66667 13 2.66667Z" stroke="currentColor" stroke-width="1.5"/>
+                                    <path d="M11 1.33333V4M5 1.33333V4M1.66667 6.66667H14.3333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                                Nov 5, 2025
+                            </div>
+                            <div class="event-detail">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M8 14C11.3137 14 14 11.3137 14 8C14 4.68629 11.3137 2 8 2C4.68629 2 2 4.68629 2 8C2 11.3137 4.68629 14 8 14Z" stroke="currentColor" stroke-width="1.5"/>
+                                    <path d="M8 4V8L10.6667 9.33333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                                6:00 PM
+                            </div>
+                            <div class="event-detail">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M14 6.66667C14 11.3333 8 15.3333 8 15.3333C8 15.3333 2 11.3333 2 6.66667C2 5.07101 2.63214 3.54019 3.75736 2.41497C4.88258 1.28976 6.4087 0.666672 8 0.666672C9.5913 0.666672 11.1174 1.28976 12.2426 2.41497C13.3679 3.54019 14 5.07101 14 6.66667Z" stroke="currentColor" stroke-width="1.5"/>
+                                    <path d="M8 8.66667C9.10457 8.66667 10 7.77124 10 6.66667C10 5.5621 9.10457 4.66667 8 4.66667C6.89543 4.66667 6 5.5621 6 6.66667C6 7.77124 6.89543 8.66667 8 8.66667Z" stroke="currentColor" stroke-width="1.5"/>
+                                </svg>
+                                Luxury Hotel
+                            </div>
+                        </div>
+                        <div class="event-footer">
+                            <div class="event-guests">
+                                <div class="guest-avatars">
+                                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=50&h=50&fit=crop" alt="Guest">
+                                    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=50&h=50&fit=crop" alt="Guest">
+                                    <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=50&h=50&fit=crop" alt="Guest">
+                                    <span class="guest-count">+200</span>
+                                </div>
+                            </div>
+                            <button class="btn-secondary">Manage Event</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Actions & Calendar -->
+        <section class="bottom-section">
+            <div class="quick-actions">
+                <h2 class="section-title">Quick Actions</h2>
+                <div class="action-grid">
+                    <button class="action-card">
+                        <div class="action-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3>Create Event</h3>
+                        <p>Set up a new event</p>
+                    </button>
+                    <button class="action-card">
+                        <div class="action-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                                <path d="M16 21V19C16 17.9391 15.5786 16.9217 14.8284 16.1716C14.0783 15.4214 13.0609 15 12 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21M20 8V14M23 11H17M12.5 7C12.5 8.933 10.933 10.5 9 10.5C7.067 10.5 5.5 8.933 5.5 7C5.5 5.067 7.067 3.5 9 3.5C10.933 3.5 12.5 5.067 12.5 7Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h3>Add Guest</h3>
+                        <p>Invite new attendees</p>
+                    </button>
+                    <button class="action-card">
+                        <div class="action-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                                <path d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15M17 8L12 3M12 3L7 8M12 3V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h3>Upload Assets</h3>
+                        <p>Add media files</p>
+                    </button>
+                    <button class="action-card">
+                        <div class="action-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                                <path d="M9 11L12 14L22 4M21 12V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h3>Check Tasks</h3>
+                        <p>View pending items</p>
+                    </button>
+                </div>
+            </div>
+
+            <div class="calendar-widget">
+                <div class="calendar-header">
+                    <h2 class="section-title">October 2025</h2>
+                    <div class="calendar-nav">
+                        <button class="nav-arrow">‹</button>
+                        <button class="nav-arrow">›</button>
+                    </div>
+                </div>
+                <div class="calendar-grid">
+                    <div class="calendar-day-label">Sun</div>
+                    <div class="calendar-day-label">Mon</div>
+                    <div class="calendar-day-label">Tue</div>
+                    <div class="calendar-day-label">Wed</div>
+                    <div class="calendar-day-label">Thu</div>
+                    <div class="calendar-day-label">Fri</div>
+                    <div class="calendar-day-label">Sat</div>
+                    <div class="calendar-day inactive">29</div>
+                    <div class="calendar-day inactive">30</div>
+                    <div class="calendar-day">1</div>
+                    <div class="calendar-day">2</div>
+                    <div class="calendar-day today">3</div>
+                    <div class="calendar-day">4</div>
+                    <div class="calendar-day">5</div>
+                    <div class="calendar-day">6</div>
+                    <div class="calendar-day">7</div>
+                    <div class="calendar-day">8</div>
+                    <div class="calendar-day">9</div>
+                    <div class="calendar-day">10</div>
+                    <div class="calendar-day">11</div>
+                    <div class="calendar-day">12</div>
+                    <div class="calendar-day">13</div>
+                    <div class="calendar-day">14</div>
+                    <div class="calendar-day event-day">15</div>
+                    <div class="calendar-day">16</div>
+                    <div class="calendar-day">17</div>
+                    <div class="calendar-day">18</div>
+                    <div class="calendar-day">19</div>
+                    <div class="calendar-day">20</div>
+                    <div class="calendar-day">21</div>
+                    <div class="calendar-day event-day">22</div>
+                    <div class="calendar-day">23</div>
+                    <div class="calendar-day">24</div>
+                    <div class="calendar-day">25</div>
+                    <div class="calendar-day">26</div>
+                    <div class="calendar-day">27</div>
+                    <div class="calendar-day">28</div>
+                    <div class="calendar-day">29</div>
+                    <div class="calendar-day">30</div>
+                    <div class="calendar-day">31</div>
+                    <div class="calendar-day inactive">1</div>
+                    <div class="calendar-day inactive">2</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

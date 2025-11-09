@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Prestige Events</title>
+    <link rel="stylesheet" href="styles3.css">
+    <style>
+        .admin-login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .admin-login-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            animation: pulse 15s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .admin-login-card {
+            background: rgba(26, 26, 26, 0.98);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 24px;
+            padding: 3rem;
+            max-width: 450px;
+            width: 100%;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            position: relative;
+            z-index: 1;
+        }
+
+        .admin-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+            color: var(--color-bg);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .admin-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .admin-logo {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--color-primary), #f7e7ce);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 3px;
+            margin-bottom: 0.5rem;
+        }
+
+        .admin-subtitle {
+            color: var(--color-text-secondary);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .security-notice {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .security-notice svg {
+            flex-shrink: 0;
+            color: #ef4444;
+        }
+
+        .security-notice-text {
+            color: var(--color-text-secondary);
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            color: var(--color-text);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: var(--color-text);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.1);
+        }
+
+        .form-input::placeholder {
+            color: var(--color-text-secondary);
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .toggle-password:hover {
+            color: var(--color-primary);
+        }
+
+        .btn-admin-login {
+            width: 100%;
+            padding: 1.125rem;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+            color: var(--color-bg);
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-admin-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-admin-login:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .error-message {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #ef4444;
+            padding: 0.875rem 1rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem;
+            display: none;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .success-message {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            color: #22c55e;
+            padding: 0.875rem 1rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem;
+            display: none;
+        }
+
+        .admin-footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .admin-footer-text {
+            color: var(--color-text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .back-link {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+
+        .back-link:hover {
+            color: var(--color-primary);
+        }
+
+        .login-attempts {
+            text-align: center;
+            margin-top: 1rem;
+            color: var(--color-text-secondary);
+            font-size: 0.8rem;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: var(--color-bg);
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+            margin-right: 0.5rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <a href="../public/index.html" class="back-link">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        Back to Home
+    </a>
+
+    <div class="admin-login-container">
+        <div class="admin-login-card">
+            <div class="admin-header">
+                <span class="admin-badge">🛡️ Admin Access</span>
+                <div class="admin-logo">PRESTIGE</div>
+                <p class="admin-subtitle">Administrative Dashboard Login</p>
+            </div>
+
+            <div class="security-notice">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+                <div class="security-notice-text">
+                    <strong>Secure Area:</strong> This area is restricted to authorized administrators only. All access attempts are logged.
+                </div>
+            </div>
+
+            <div id="errorMessage" class="error-message"></div>
+            <div id="successMessage" class="success-message"></div>
+
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label class="form-label">Admin Email</label>
+                    <input 
+                        type="email" 
+                        class="form-input" 
+                        id="adminEmail" 
+                        placeholder="admin@prestige.com" 
+                        required
+                        autocomplete="email"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <div class="password-wrapper">
+                        <input 
+                            type="password" 
+                            class="form-input" 
+                            id="adminPassword" 
+                            placeholder="Enter your password" 
+                            required
+                            autocomplete="current-password"
+                        >
+                        <button type="button" class="toggle-password" onclick="togglePasswordVisibility()">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-admin-login" id="loginBtn">
+                    Sign In to Dashboard
+                </button>
+
+                <div class="login-attempts" id="loginAttempts"></div>
+            </form>
+
+            <div class="admin-footer">
+                <p class="admin-footer-text">
+                    🔒 Protected by enterprise-grade security
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="../public/api.js"></script>
+    <script>
+        const adminLoginForm = document.getElementById('adminLoginForm');
+        const loginBtn = document.getElementById('loginBtn');
+        const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
+        const loginAttemptsEl = document.getElementById('loginAttempts');
+
+        let loginAttempts = parseInt(localStorage.getItem('adminLoginAttempts') || '0');
+        let lastAttemptTime = parseInt(localStorage.getItem('adminLastAttempt') || '0');
+
+        // Check if account is locked
+        function isAccountLocked() {
+            const now = Date.now();
+            const lockDuration = 15 * 60 * 1000; // 15 minutes
+            
+            if (loginAttempts >= 5 && (now - lastAttemptTime) < lockDuration) {
+                const remainingTime = Math.ceil((lockDuration - (now - lastAttemptTime)) / 60000);
+                return remainingTime;
+            }
+            
+            // Reset if lock duration passed
+            if (loginAttempts >= 5 && (now - lastAttemptTime) >= lockDuration) {
+                loginAttempts = 0;
+                localStorage.setItem('adminLoginAttempts', '0');
+            }
+            
+            return 0;
+        }
+
+        // Update attempts display
+        function updateAttemptsDisplay() {
+            const locked = isAccountLocked();
+            if (locked > 0) {
+                loginAttemptsEl.textContent = `⚠️ Too many failed attempts. Try again in ${locked} minute(s).`;
+                loginAttemptsEl.style.color = '#ef4444';
+                loginBtn.disabled = true;
+            } else if (loginAttempts > 0) {
+                loginAttemptsEl.textContent = `${5 - loginAttempts} attempt(s) remaining`;
+                loginAttemptsEl.style.color = '#f59e0b';
+            } else {
+                loginAttemptsEl.textContent = '';
+            }
+        }
+
+        // Toggle password visibility
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById('adminPassword');
+            const type = passwordInput.type === 'password' ? 'text' : 'password';
+            passwordInput.type = type;
+        }
+
+        // Handle login form submission
+        adminLoginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Check if locked
+            const locked = isAccountLocked();
+            if (locked > 0) {
+                showError(`Account locked. Please wait ${locked} minute(s) before trying again.`);
+                return;
+            }
+            
+            const email = document.getElementById('adminEmail').value;
+            const password = document.getElementById('adminPassword').value;
+
+            // Disable button
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = '<span class="loading-spinner"></span>Authenticating...';
+            hideMessages();
+
+            try {
+                // Call login API
+                const response = await AuthAPI.login(email, password);
+                
+                // Get user info
+                const user = AuthAPI.getCurrentUser();
+                
+                // Verify admin role
+                if (user.role !== 'admin') {
+                    throw new Error('Access denied. Admin credentials required.');
+                }
+                
+                // Reset login attempts on success
+                localStorage.setItem('adminLoginAttempts', '0');
+                loginAttempts = 0;
+                
+                // Show success
+                showSuccess('✓ Authentication successful! Redirecting to dashboard...');
+                
+                // Redirect to admin dashboard
+                setTimeout(() => {
+                    window.location.href = 'index3.html';
+                }, 1500);
+
+            } catch (error) {
+                // Increment failed attempts
+                loginAttempts++;
+                lastAttemptTime = Date.now();
+                localStorage.setItem('adminLoginAttempts', loginAttempts.toString());
+                localStorage.setItem('adminLastAttempt', lastAttemptTime.toString());
+                
+                updateAttemptsDisplay();
+                
+                // Show error
+                if (error.message.includes('Admin credentials')) {
+                    showError('⚠️ Access Denied: Admin credentials required.');
+                } else {
+                    showError('❌ Authentication failed. Invalid email or password.');
+                }
+                
+                loginBtn.disabled = false;
+                loginBtn.textContent = 'Sign In to Dashboard';
+                
+                // Log security event (in production, send to backend)
+                console.warn('Failed admin login attempt:', {
+                    email,
+                    timestamp: new Date().toISOString(),
+                    attempts: loginAttempts
+                });
+            }
+        });
+
+        // Helper functions
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.style.display = 'block';
+            setTimeout(() => {
+                errorMessage.style.display = 'none';
+            }, 5000);
+        }
+
+        function showSuccess(message) {
+            successMessage.textContent = message;
+            successMessage.style.display = 'block';
+        }
+
+        function hideMessages() {
+            errorMessage.style.display = 'none';
+            successMessage.style.display = 'none';
+        }
+
+        // Check if already logged in as admin
+        if (AuthAPI.isAuthenticated()) {
+            const user = AuthAPI.getCurrentUser();
+            if (user.role === 'admin') {
+                window.location.href = 'index3.html';
+            } else {
+                // Logged in but not admin
+                showError('You are logged in as ' + user.role + '. Admin access required.');
+            }
+        }
+
+        // Initialize
+        updateAttemptsDisplay();
+
+        // Auto-focus email field
+        document.getElementById('adminEmail').focus();
+    </script>
+</body>
+</html>

@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Community - Prestige Events</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .community-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            height: 100vh;
+            background: var(--color-bg);
+        }
+
+        /* Sidebar */
+        .community-sidebar {
+            background: var(--color-bg-secondary);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .event-info {
+            padding: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .event-title {
+            color: var(--color-text);
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .event-meta {
+            color: var(--color-text-secondary);
+            font-size: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .community-tabs {
+            display: flex;
+            flex-direction: column;
+            padding: 1rem;
+            gap: 0.5rem;
+        }
+
+        .tab-btn {
+            padding: 0.875rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: none;
+            border-radius: 8px;
+            color: var(--color-text-secondary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-align: left;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--color-text);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+            color: var(--color-bg);
+        }
+
+        .tab-icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        .members-count {
+            margin-top: auto;
+            padding: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--color-text-secondary);
+            font-size: 0.85rem;
+        }
+
+        /* Main Content */
+        .community-main {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        .community-header {
+            padding: 1.5rem 2rem;
+            background: var(--color-bg-secondary);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-title {
+            color: var(--color-text);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* Chat Section */
+        .chat-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .pinned-messages {
+            background: rgba(212, 175, 55, 0.1);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 1rem 2rem;
+            display: none;
+        }
+
+        .pinned-messages.active {
+            display: block;
+        }
+
+        .pinned-header {
+            color: var(--color-primary);
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .messages-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .message {
+            display: flex;
+            gap: 1rem;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-bg);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .message-content {
+            flex: 1;
+        }
+
+        .message-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .message-author {
+            color: var(--color-text);
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .organizer-badge {
+            background: var(--color-primary);
+            color: var(--color-bg);
+            padding: 0.125rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .message-time {
+            color: var(--color-text-secondary);
+            font-size: 0.8rem;
+        }
+
+        .message-text {
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+        }
+
+        .message-actions {
+            display: flex;
+            gap: 1rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .message:hover .message-actions {
+            opacity: 1;
+        }
+
+        .message-action {
+            background: none;
+            border: none;
+            color: var(--color-text-secondary);
+            font-size: 0.85rem;
+            cursor: pointer;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .message-action:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--color-primary);
+        }
+
+        .message.pinned {
+            background: rgba(212, 175, 55, 0.05);
+            border-left: 3px solid var(--color-primary);
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        /* Message Input */
+        .message-input-container {
+            padding: 1.5rem 2rem;
+            background: var(--color-bg-secondary);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .message-input-wrapper {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .message-input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            color: var(--color-text);
+            font-size: 0.95rem;
+            resize: none;
+            max-height: 120px;
+        }
+
+        .message-input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        .send-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+            border: none;
+            color: var(--color-bg);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .send-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Polls Section */
+        .polls-section {
+            display: none;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .polls-section.active {
+            display: block;
+        }
+
+        .poll-card {
+            background: var(--color-bg-secondary);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .poll-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1.5rem;
+        }
+
+        .poll-question {
+            color: var(--color-text);
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .poll-status {
+            background: rgba(34, 197, 94, 0.1);
+            color: #22c55e;
+            padding: 0.375rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .poll-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .poll-option {
+            position: relative;
+            padding: 1rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .poll-option:hover {
+            border-color: var(--color-primary);
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .poll-option.selected {
+            border-color: var(--color-primary);
+            background: rgba(212, 175, 55, 0.15);
+        }
+
+        .poll-option-text {
+            color: var(--color-text);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .poll-option-bar {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+
+        .poll-option-fill {
+            height: 100%;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+            transition: width 0.5s ease;
+        }
+
+        .poll-option-stats {
+            display: flex;
+            justify-content: space-between;
+            color: var(--color-text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .poll-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .poll-meta {
+            color: var(--color-text-secondary);
+            font-size: 0.85rem;
+        }
+
+        /* Create Poll Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--color-bg-secondary);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 24px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .modal-title {
+            color: var(--color-text);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--color-text-secondary);
+            font-size: 2rem;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            color: var(--color-text);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: var(--color-text);
+            font-size: 1rem;
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        .poll-options-builder {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .poll-option-input {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-remove {
+            padding: 0.875rem;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 8px;
+            color: #ef4444;
+            cursor: pointer;
+        }
+
+        .btn-add {
+            padding: 0.875rem;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 8px;
+            color: var(--color-primary);
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+            color: var(--color-bg);
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        .organizer-controls {
+            display: none;
+        }
+
+        .organizer-controls.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="community-container">
+        <!-- Sidebar -->
+        <aside class="community-sidebar">
+            <div class="event-info">
+                <h2 class="event-title" id="eventTitle">Loading...</h2>
+                <div class="event-meta">
+                    <div id="eventDate">📅 Loading...</div>
+                    <div id="eventLocation">📍 Loading...</div>
+                </div>
+            </div>
+
+            <div class="community-tabs">
+                <button class="tab-btn active" onclick="switchTab('chat')">
+                    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                    </svg>
+                    Chat Room
+                </button>
+                <button class="tab-btn" onclick="switchTab('polls')">
+                    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/>
+                        <line x1="6" y1="20" x2="6" y2="16"/>
+                    </svg>
+                    Polls
+                </button>
+                <button class="tab-btn" onclick="switchTab('members')">
+                    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                    Members
+                </button>
+            </div>
+
+            <div class="members-count">
+                <strong id="membersCount">0</strong> members online
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="community-main">
+            <header class="community-header">
+                <h1 class="header-title" id="sectionTitle">Chat Room</h1>
+                <div class="header-actions">
+                    <div class="organizer-controls" id="organizerControls">
+                        <button class="btn-primary" onclick="openCreatePoll()">
+                            Create Poll
+                        </button>
+                    </div>
+                    <button class="icon-btn" onclick="window.history.back()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 12H5M12 19l-7-7 7-7"/>
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Chat Section -->
+            <div class="chat-section" id="chatSection">
+                <div class="pinned-messages" id="pinnedMessages">
+                    <div class="pinned-header">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+                        </svg>
+                        Pinned Messages
+                    </div>
+                    <div id="pinnedMessagesList"></div>
+                </div>
+
+                <div class="messages-container" id="messagesContainer">
+                    <!-- Messages will be loaded here -->
+                </div>
+
+                <div class="message-input-container">
+                    <div class="message-input-wrapper">
+                        <textarea 
+                            class="message-input" 
+                            id="messageInput" 
+                            placeholder="Type your message..." 
+                            rows="1"
+                            onkeypress="handleEnter(event)"
+                        ></textarea>
+                        <button class="send-btn" onclick="sendMessage()">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Polls Section -->
+            <div class="polls-section" id="pollsSection">
+                <div id="pollsList">
+                    <!-- Polls will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Members Section -->
+            <div class="polls-section" id="membersSection">
+                <div id="membersList">
+                    <!-- Members will be loaded here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Create Poll Modal -->
+    <div class="modal-overlay" id="createPollModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Create Poll</h3>
+                <button class="close-modal" onclick="closeCreatePoll()">×</button>
+            </div>
+            <form id="createPollForm" onsubmit="submitPoll(event)">
+                <div class="form-group">
+                    <label class="form-label">Question</label>
+                    <input type="text" class="form-input" id="pollQuestion" placeholder="What would you like to ask?" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Options</label>
+                    <div class="poll-options-builder" id="pollOptionsBuilder">
+                        <div class="poll-option-input">
+                            <input type="text" class="form-input" placeholder="Option 1" required>
+                        </div>
+                        <div class="poll-option-input">
+                            <input type="text" class="form-input" placeholder="Option 2" required>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-add" onclick="addPollOption()" style="margin-top: 0.75rem;">
+                        + Add Option
+                    </button>
+                </div>
+                <button type="submit" class="btn-primary">Create Poll</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="guest-manager.js"></script>
+    <script src="event-community.js"></script>
+</body>
+</html>

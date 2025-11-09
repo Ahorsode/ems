@@ -1,0 +1,10 @@
+# IDE and editor configuration
+.vscode/
+.idea/
+
+# Local development server files
+*.log
+
+# Dependency directories (if you ever use package managers)
+node_modules/
+vendor/
